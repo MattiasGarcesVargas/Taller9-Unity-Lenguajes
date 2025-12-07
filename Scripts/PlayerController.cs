@@ -25,12 +25,22 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer mySpriteRenderer;
     private bool canAttack = true;
     private bool isAttacking = false;
+    private GameManager myGameManager;
+
+    [Header("Attack Audio")]
+    public AudioClip swordSound;
+    private AudioSource audioSource;
+
+    [Header("Death Audio")]
+    public AudioClip deathSound;
 
     void Start()
     {
         myrigidbody2D = GetComponent<Rigidbody2D>();
         mySpriteRenderer = GetComponent<SpriteRenderer>();
+        myGameManager = FindObjectOfType<GameManager>();
         StartCoroutine(WalkCoRutine());
+        audioSource = GetComponent<AudioSource>();
         
         // Si no se asignó un punto de spawn, crear uno automáticamente
         if (attackSpawnPoint == null)
@@ -93,6 +103,8 @@ public class PlayerController : MonoBehaviour
             yield return StartCoroutine(PlayAttackAnimation());
         }
         
+        audioSource.PlayOneShot(swordSound, 1.5f);
+
         // Crear la onda de espada
         if (swordWavePrefab != null)
         {
@@ -121,4 +133,42 @@ public class PlayerController : MonoBehaviour
         // Restaurar el sprite original
         mySpriteRenderer.sprite = originalSprite;
     }
+    
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("ItemGood"))
+        {
+            Destroy(collision.gameObject);
+            myGameManager.AddScore();
+        }
+        else if (collision.CompareTag("ItemBad"))
+        {
+            Destroy(collision.gameObject);
+            PlayerDeath();
+        }
+        else if (collision.CompareTag("DeathZone"))
+        {
+            PlayerDeath();
+        }
+    }
+    
+    void PlayerDeath()
+{
+    // Reproducir sonido de muerte sin afectar el del ataque
+    if (deathSound != null)
+    {
+        AudioSource.PlayClipAtPoint(deathSound, transform.position, 1.5f);
+    }
+
+    StartCoroutine(RestartScene());
+}
+    IEnumerator RestartScene()
+    {
+        // Esperar un breve momento para que se escuche el sonido
+        yield return new WaitForSeconds(0.3f);
+        
+        // Reiniciar la escena actual
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
 }

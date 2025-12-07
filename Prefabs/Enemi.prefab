@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1756077939253089872}
   m_Layer: 0
   m_Name: Enemi
-  m_TagString: Untagged
+  m_TagString: ItemBad
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 1485864420416997485}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.7763, y: -1.0699, z: 0}
-  m_LocalScale: {x: 4.5620513, y: 2.5782406, z: 1}
+  m_LocalPosition: {x: 18.5982, y: -0.7547, z: 0}
+  m_LocalScale: {x: 3.191611, y: 1.8279725, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -122,7 +122,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -164,4 +164,4 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4

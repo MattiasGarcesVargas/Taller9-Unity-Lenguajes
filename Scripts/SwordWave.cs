@@ -65,21 +65,12 @@ public class SwordWave : MonoBehaviour
     
     void OnTriggerEnter2D(Collider2D collision)
     {
-        // Comprobar si golpea a un enemigo
-        if (collision.gameObject.CompareTag(enemyTag))
+        // Comprobar si golpea a un enemigo (ItemBad)
+        if (collision.CompareTag("ItemBad"))
         {
-            // Aquí puedes añadir lógica de daño
-            // Por ejemplo: collision.GetComponent<Enemy>().TakeDamage(damage);
-            Debug.Log("Onda golpeó a: " + collision.gameObject.name);
-            
-            // Destruir la onda al impactar (opcional)
-            // Destroy(gameObject);
+            Destroy(collision.gameObject); // Destruir el enemigo
+            Destroy(gameObject);            // Destruir la onda
         }
         
-        // Destruir al chocar con paredes u obstáculos
-        if (collision.gameObject.CompareTag("Wall") || collision.gameObject.CompareTag("Ground"))
-        {
-            Destroy(gameObject);
-        }
     }
 }
